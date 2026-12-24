@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07162a"><meta name="application-name" content="MOVIE STUDIO">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MOVIE STUDIO">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png"><title>MOVIE STUDIO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="login-screen" id="loginScreen">
+  <section class="login-card auth-choices" id="authChoices">
+    <div class="logo login-logo"><div class="logo-icon"><img src="icon.png" alt="MOVIE STUDIO"></div><div><b>MOVIE</b><small>STUDIO</small></div></div>
+    <span class="tag">ВАША КИНОСТУДИЯ</span>
+    <h1>Добро пожаловать<br><em>в мир большого кино.</em></h1>
+    <p class="auth-intro">Войдите в существующую студию или зарегистрируйте новую и начните свой путь в киноиндустрии.</p>
+    <button class="btn gold auth-main-btn" type="button" id="showLoginBtn">Войти</button>
+    <button class="btn secondary auth-main-btn" type="button" id="showRegisterBtn">Зарегистрироваться</button>
+    <small class="login-note">После регистрации игра автоматически запоминает вашу студию на этом устройстве.</small>
+  </section>
+  <form class="login-card auth-form" id="loginForm" hidden>
+    <div class="logo login-logo"><div class="logo-icon"><img src="icon.png" alt="MOVIE STUDIO"></div><div><b>MOVIE</b><small>STUDIO</small></div></div>
+    <span class="tag" id="authTag">ВОЗВРАЩЕНИЕ В СТУДИЮ</span>
+    <h1 id="authTitle">Войти в<br><em>свою киностудию.</em></h1>
+    <div class="saved-profile-box" id="savedProfileBox" hidden></div>
+    <div id="registerFields" hidden>
+      <label>Ваше имя<input id="profileName" maxlength="24" placeholder="Например, Артём"></label>
+      <label>Название киностудии<input id="profileStudio" maxlength="28" placeholder="Например, NOVA PICTURES"></label>
+      <p class="auth-warning" id="registerWarning" hidden>Каждая студия получает отдельное сохранение. Ваш предыдущий профиль не будет удалён.</p>
+    </div>
+    <label>Пароль<input id="profilePassword" type="password" minlength="4" required autocomplete="current-password" placeholder="Минимум 4 символа"></label>
+    <button class="btn gold" type="submit" id="authSubmitBtn">Войти</button>
+    <button class="btn secondary" type="button" id="authBackBtn">← Назад</button>
+    <small class="login-note">Пароль используется только для локального входа в эту игру на данном устройстве.</small>
+  </form>
+</div>
+<div class="layout" id="gameLayout" style="display:none">
+<button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button><aside class="sidebar" id="mainSidebar">
+  <div class="logo"><div class="logo-icon"><img src="icon.png" alt="MOVIE STUDIO"></div><div><b>MOVIE</b><small>STUDIO</small></div></div>
+  <div class="studio-mini"><small>ВАША КИНОСТУДИЯ</small><b id="sideName">NOVA PICTURES</b><span>Уровень <strong id="sideLevel">1</strong></span></div>
+  <nav id="nav">
+    <button class="nav active" data-page="dashboard"><i>▦</i>Обзор</button>
+    <button class="nav" data-page="films"><i>🎬</i>Фильмы</button>
+    <button class="nav" data-page="casting"><i>🌟</i>Кастинг</button>
+    <button class="nav" data-page="crew"><i>👥</i>Сотрудники</button>
+    <button class="nav" data-page="studio"><i>🏢</i>Студия и магазин</button>
+    <button class="nav" data-page="premium"><i>💎</i>Клуб студии</button>
+    <button class="nav" data-page="team"><i>👥</i>Команда</button>
+    <button class="nav" data-page="advent"><i>🎁</i>Адвент-календарь</button>
+    <button class="nav" data-page="tasks"><i>🧩</i>Задания</button>
+    <button class="nav" data-page="goals"><i>🏆</i>Цели</button>
+    <button class="nav" data-page="manager"><i>💬</i>Менеджер</button>
+    <button class="nav mobile-settings-nav" data-action="open-settings"><i>⚙</i>Настройки</button>
+    <div id="dynamicPlatformNav" class="dynamic-platform-nav" hidden></div>
+  </nav>
+  <div class="side-bottom"><div class="side-balance"><small>БАЛАНС СТУДИИ</small><b id="sideCash">$ 3 000 000</b><span id="sideTokens">🪙 0 жетонов</span><small class="player-id-line">ВАШ ID: <b id="sidePlayerId">MS-000000</b><button id="copyPlayerId" class="copy-player-id" type="button" title="Скопировать игровой ID" aria-label="Скопировать игровой ID">⧉</button></small></div><div class="side-tools"><span class="side-online"><span class="online"></span> Симуляция активна</span><button id="settingsBtn" class="settings-btn" type="button">⚙ Настройки</button><button id="saveBtn" class="save-btn" type="button" title="Сохранить">💾</button></div></div>
+</aside>
+<main class="main">
+<div class="top-right game-hud"><div class="day-hud" id="dayLabel">ДЕНЬ 1 · 09:00</div><div class="day-timer" id="dayTimer">Новый день через 01:00</div></div>
+<section class="page active" id="dashboard">
+  <div class="hero"><div class="hero-text"><span class="tag">ВАША ИСТОРИЯ НАЧИНАЕТСЯ</span><h2>Большое кино.<br><em>Большие амбиции.</em></h2><p>Постройте киностудию мирового уровня: создавайте фильмы, открывайте таланты, развивайте аудиторию и собирайте награды.</p><button class="btn gold" data-action="create-film">＋ Запустить новый фильм</button></div><div class="hero-visual"><div class="spot"></div><div class="film-reel">✦</div><div class="clapper"><div class="clapper-top">▰ ▰ ▰ ▰ ▰ ▰</div><b>MOVIE STUDIO</b><small>PRODUCTION • EST. 2026</small></div><div class="hero-caption">LIGHTS. CAMERA. ACTION.</div></div></div>
+  <div class="stats" id="stats"></div>
+  <div class="section-head"><div><small>УПРАВЛЕНИЕ</small><h2>Сводка студии</h2></div><button class="link" data-page="films">Все проекты →</button></div>
+  <div class="two-col"><div class="panel"><div class="panel-head"><div><small>ПРОИЗВОДСТВО</small><h3>Текущие проекты</h3></div><span class="panel-emoji">🎞️</span></div><div id="dashProjects"></div></div><div class="panel"><div class="panel-head"><div><small>ИНДУСТРИЯ</small><h3>Последние новости</h3><span class="news-refresh" id="newsRefreshLabel">Обновление каждые 5 часов</span></div><span class="panel-emoji">📡</span></div><div id="newsFeed"></div></div></div>
+  <div class="section-head"><div><small>МИРОВОЙ РЫНОК</small><h2>Конкуренты</h2></div></div><div class="competitors" id="competitors"></div>
+</section>
+<section class="page" id="films"><div class="page-head"><div><small>ПРОИЗВОДСТВО</small><h2>Фильмы и проекты</h2><p>Создавайте истории, управляйте съёмками и выпускайте премьеры.</p></div><button class="btn gold" data-action="create-film">＋ Новый фильм</button></div><div id="filmList"></div>
+<div class="section-head"><div><small>МАРКЕТИНГ И ПРЕМЬЕРА</small><h2>Трейлеры и ожидание фильма</h2></div></div>
+<div id="trailerHub" class="grid-cards"></div>
+</section>
+<section class="page" id="goals"><div class="page-head"><div><small>ВАША КАРЬЕРА</small><h2>Цели и достижения</h2><p>Выполняйте этапы развития, получайте жетоны и открывайте новые уровни киностудии.</p></div></div><div id="careerGoals" class="grid-cards"></div></section>
+<section class="page" id="casting"><div class="page-head"><div><small>ЗВЁЗДЫ ЭКРАНА</small><h2>Кастинг</h2><p>Проводите экранные пробы, проверяйте актёрское мастерство и подписывайте лучших.</p></div><button class="btn" data-action="refresh-cast">↻ Обновить кандидатов</button></div><div class="casting-tools"><input id="castSearch" placeholder="Поиск по имени, стране или типу актёра…"><select id="castSort"><option value="popular">Сначала популярные</option><option value="skill">По мастерству</option><option value="cheap">Сначала доступные</option></select></div><div class="grid-cards" id="castList"></div><div class="section-head"><div><small>ВАША КОМАНДА</small><h2>Подписанные актёры</h2></div></div><div class="grid-cards" id="signedCast"></div></section>
+<section class="page" id="crew"><div class="page-head"><div><small>КОМАНДА ПРОФЕССИОНАЛОВ</small><h2>Сотрудники</h2><p>Нанимайте специалистов. Для каждой профессии доступно не менее 20 кандидатов.</p></div><button class="btn" data-action="hire-crew">＋ Найти сотрудника</button></div><div class="casting-tools"><select id="crewRoleFilter"><option value="Режиссёр" selected>Режиссёр</option><option value="all">Все профессии</option><option value="Сценарист">Сценарист</option><option value="Оператор">Оператор</option><option value="Монтажёр">Монтажёр</option><option value="Продюсер">Продюсер</option><option value="Специалист по спецэффектам">Специалист по спецэффектам</option><option value="Художник-постановщик">Художник-постановщик</option><option value="Звукорежиссёр">Звукорежиссёр</option><option value="Композитор">Композитор</option><option value="Кастинг-директор">Кастинг-директор</option><option value="Гримёр">Гримёр</option><option value="Костюмер">Костюмер</option><option value="Линейный продюсер">Линейный продюсер</option><option value="PR-менеджер">PR-менеджер</option><option value="Арт-директор">Арт-директор</option><option value="VFX-супервайзер">VFX-супервайзер</option><option value="Осветитель">Осветитель</option><option value="Помощник режиссёра">Помощник режиссёра</option></select></div><div class="grid-cards" id="crewList"></div></section>
+<section class="page" id="studio"><div class="page-head"><div><small>РАЗВИТИЕ БИЗНЕСА</small><h2>Студия и магазин</h2><p>Покупайте оборудование, здания и улучшения производства.</p></div></div><div class="profile panel"><div class="avatar">N</div><div class="profile-info"><small>НАЗВАНИЕ КОМПАНИИ · ПРОФИЛЬ <span id="profileId"></span></small><h2 id="studioName">NOVA PICTURES</h2><button class="link" data-action="rename">Изменить название ✎</button></div><div class="level-card"><small>УРОВЕНЬ СТУДИИ</small><b id="levelBig">1</b><span id="xpLabel">0 / 100 XP</span><div class="progress"><i id="xpBar"></i></div></div></div><div class="section-head"><div><small>ИНФРАСТРУКТУРА</small><h2>Улучшения и покупки</h2></div></div><div class="grid-cards" id="shopList"></div></section>
+<section class="page live-awards-page" id="awards" hidden>
+  <div class="page-head"><div><small>ПРЯМОЙ ЭФИР · КИНОВОЛНА</small><h2>Премия «Северная звезда»</h2><p>Раздел доступен только во время трансляции. Результаты объявляются каждые две минуты.</p></div><span class="live-pill"><i></i> LIVE</span></div>
+  <div id="awardBroadcast"></div>
+</section>
+<section class="page" id="premium">
+  <div class="page-head"><div><small>ПОДДЕРЖКА СТУДИИ</small><h2>Клуб студии</h2><p>Обменивайте игровые жетоны на бонусы, оформление и поддержку новых проектов.</p></div></div>
+  <div class="premium-hero"><div><span class="tag">WINTER STUDIO CLUB</span><h2>Больше возможностей<br><em>для большого кино.</em></h2><p>Получайте жетоны за игровые достижения и обменивайте их на оформление, рекламу и полезные бонусы.</p></div><div class="token-box"><small>ВАШИ ЖЕТОНЫ</small><b id="tokenCount">0</b><span>◆ STUDIO TOKENS</span></div></div>
+  <div class="token-actions panel"><div><b>Как получить жетоны?</b><p>Завершайте фильмы, проводите премьеры и получайте ежедневную награду.</p></div><button class="btn gold" id="dailyTokenBtn">Забрать награду дня</button></div>
+  <div class="section-head"><div><small>ЭКСКЛЮЗИВНЫЕ ПРЕДЛОЖЕНИЯ</small><h2>Каталог бонусов</h2></div></div>
+  <div class="grid-cards" id="premiumList"></div>
+  <div class="panel"><div class="panel-head"><div><small>СООБЩЕСТВО СТУДИИ</small><h3>Клуб творческих партнёров</h3></div><span class="panel-emoji">🎟️</span></div><p class="modal-note">Все бонусы здесь — часть игровой симуляции. Никаких реальных платежей или списаний нет.</p></div>
+</section>
+<section class="page" id="team"><div class="page-head"><div><small>ВАШИ ЛЮДИ · ВАША СТУДИЯ</small><h2>Команда</h2><p>Общайтесь напрямую с актёрами и специалистами, повышайте их квалификацию, управляйте контрактами и зарплатами.</p></div></div><div class="team-summary" id="teamSummary"></div><div class="section-head"><div><small>ТАЛАНТЫ НА ПЛОЩАДКЕ</small><h2>Актёры</h2></div></div><div class="grid-cards" id="teamActors"></div><div class="section-head"><div><small>ПРОИЗВОДСТВО</small><h2>Режиссёры, монтажёры и специалисты</h2></div></div><div class="grid-cards" id="teamCrew"></div></section>
+<section class="page" id="social" hidden><div class="page-head"><div><small>СООБЩЕСТВО КИНОИНДУСТРИИ</small><h2>КАДР</h2><p>Оригинальная лента киноиндустрии: актёры, режиссёры, сценаристы, операторы и ваша студия.</p></div><span class="social-brand-mark">КАДР<span>✦</span></span></div>
+  <div class="social-tabs"><button type="button" class="social-tab active" data-social-filter="all">Для вас</button><button type="button" class="social-tab" data-social-filter="actors">Актёры</button><button type="button" class="social-tab" data-social-filter="directors">Режиссёры</button><button type="button" class="social-tab" data-social-filter="crew">Съёмочная группа</button></div><div class="social-compose panel"><div class="social-avatar">🎬</div><div class="social-compose-main"><textarea id="socialPostText" rows="3" maxlength="500" placeholder="Поделитесь новостью со съёмочной площадки…"></textarea><div class="social-compose-actions"><span>Расскажите о премьере, кастинге или закулисье</span><button class="btn gold" id="publishPost">Опубликовать</button></div></div></div><div class="social-stats" id="socialStats"></div><div class="social-feed" id="socialFeed"></div></section>
+<section class="page" id="advent"><div class="page-head"><div><small>ЕЖЕДНЕВНЫЕ НАГРАДЫ</small><h2>Зимний адвент</h2><p>24 зимних окошка. Каждый игровой день можно открыть только один подарок.</p></div></div><div class="advent-hero"><div class="snowflake">❄</div><div><small>WINTER STUDIO FEST · 24 GIFTS</small><h2>Календарь зимних чудес</h2><p>Откройте сегодняшнее окошко. Внутри — деньги, жетоны, репутация, опыт и сюрпризы для вашей студии.</p></div><div class="advent-streak" id="adventStreak">СЕРИЯ · 0 ДНЕЙ</div></div><div class="advent-calendar-meta"><span id="adventCycleLabel">КАЛЕНДАРЬ · 1/24</span><span>Нажмите на активное окошко, чтобы открыть подарок</span></div><div class="advent-grid" id="adventGrid"></div><div class="advent-today panel" id="adventToday"></div></section>
+<section class="page" id="tasks"><div class="page-head"><div><small>ЕЖЕДНЕВНЫЕ ИСПЫТАНИЯ</small><h2>Задания студии</h2><p>Выполняйте задачи и зарабатывайте Studio Tokens.</p></div></div><div class="grid-cards" id="taskList"></div></section>
+
+
+<section class="page" id="manager"><div class="page-head"><div><small>ЛИЧНЫЙ КАБИНЕТ</small><h2>Менеджер студии</h2><p>Получайте предложения брендов, обсуждайте актёров и управляйте делами студии.</p></div></div><div class="manager-layout"><div class="panel manager-chat"><div class="panel-head"><div><small>ONLINE · STUDIO ASSISTANT</small><h3>Алиса — ваш менеджер</h3></div><span class="online"></span></div><div class="manager-quick-actions">
+    <button class="quick-prompt" data-manager-prompt="Покажи рекламные предложения">Реклама от брендов</button>
+    <button class="quick-prompt" data-manager-prompt="Кому нужно выдать зарплату?">Кому выдать зарплату?</button>
+    <button class="quick-prompt" data-manager-prompt="Сколько денег и жетонов у студии?">Баланс и жетоны</button>
+    <button class="quick-prompt" data-manager-prompt="Актёры довольны работой?">Актёры довольны?</button>
+    <button class="quick-prompt" data-manager-prompt="Есть новости от съёмочной команды?">Новости команды</button>
+    <button class="quick-prompt" data-manager-prompt="Как продвигаются наши проекты?">Статус проектов</button>
+    <button class="quick-prompt" data-manager-prompt="Что нового у партнёров?">Новости партнёров</button>
+  </div>
+  <div id="managerMessages" class="manager-messages"></div><div class="manager-input"><input id="managerInput" placeholder="Напишите менеджеру…"><button class="btn gold" id="managerSend">Отправить</button></div></div><div class="panel payroll"><div class="panel-head"><div><small>ФИНАНСЫ КОМАНДЫ</small><h3>Ведомость зарплат</h3></div></div><div id="payrollList"></div></div></div></section>
+<div id="platformPagesMount"></div>
+</main></div>
+<div id="legacyRenderTargets" hidden><h1 id="pageTitle"></h1><div id="releaseList"></div><div id="financeStats"></div><div id="moneyChart"></div><div id="transactions"></div><div id="realFilmGrid"></div></div>
+<div class="modal-bg" id="modalBg"><div class="modal"><button class="close" id="closeModal">×</button><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body></html>
